@@ -39,41 +39,6 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', function () {
-            const status = document.querySelector('.atlas-status');
-            const button = document.getElementById('atlas-status-button');
-            const note = document.getElementById('atlas-status-note');
-
-            function showNote(open) {
-                button.setAttribute('aria-expanded', String(open));
-                note.hidden = !open;
-            }
-
-            status.addEventListener('pointerenter', function (event) {
-                if (event.pointerType !== 'touch') showNote(true);
-            });
-            status.addEventListener('pointerleave', function (event) {
-                if (event.pointerType !== 'touch' && !status.matches(':focus-within')) showNote(false);
-            });
-            button.addEventListener('focus', function () {
-                showNote(true);
-            });
-            button.addEventListener('click', function () {
-                showNote(true);
-            });
-            document.addEventListener('click', function (event) {
-                if (!status.contains(event.target)) showNote(false);
-            });
-            document.addEventListener('keydown', function (event) {
-                if (event.key === 'Escape' && !note.hidden) {
-                    button.focus();
-                    showNote(false);
-                }
-            });
-            status.addEventListener('focusout', function (event) {
-                if (event.relatedTarget && !status.contains(event.relatedTarget)) showNote(false);
-            });
-        });
     </script>
     <script type="application/ld+json">
     {
@@ -148,13 +113,20 @@
 
     <div class="intro research-intro">
       <h3 id="research">Research</h3>
-      <p>My work follows three connected threads: AI-assisted research in cryptography and security, privacy-preserving systems at scale, and the cryptographic foundations behind modern privacy techniques.</p>
       <ul class="research-list">
-        <li><span class="research-topic-tooltip"><a class="research-topic-link" href="https://www.youtube.com/watch?v=8TmqGhWgjcE"><strong>AI for cryptographic research</strong></a><span class="research-topic-tooltip-text" role="tooltip"><span><strong>Part I:</strong> Towards Automating Formal Proofs</span><span><strong>Part II:</strong> Towards Automated Discovery of New Cryptography</span><span><strong>Part III:</strong> Towards a New Way to Share Cryptographic Ideas</span></span></span><strong>:</strong> how AI is reshaping the way cryptographers <em>create</em>, <em>verify</em>, and <em>share</em> knowledge.</li>
-        <li><strong>Privacy-preserving systems:</strong> building systems that make strong privacy practical at scale.</li>
-        <li><strong>Theoretical foundations:</strong> developing the foundations behind modern privacy techniques.</li>
+        <li>
+          <p class="research-head"><strong>AI for cryptographic research:</strong> how AI is reshaping the way cryptographers <em>verify</em>, <em>create</em>, and <em>share</em> knowledge. <span class="details">[<a href="https://www.youtube.com/watch?v=8TmqGhWgjcE">talk</a>]</span></p>
+          <p class="research-detail">On the verification side, <a href="https://arxiv.org/abs/2607.02847">ShannonProver</a> takes a step toward automating formal cryptographic proofs; beyond proofs, <a href="https://yiping106283.github.io/cryptography-atlas/">Cryptography Atlas</a>, an AI-assisted map of the cryptographic literature and its open problems, lays the groundwork for AI agents to search for new constructions; and ongoing work looks at new ways to communicate cryptographic ideas.</p>
+        </li>
+        <li>
+          <p class="research-head"><strong>Privacy-preserving systems:</strong> building systems that make strong privacy practical at scale.</p>
+          <p class="research-detail"><a href="https://eprint.iacr.org/2023/486">Flamingo</a> and <a href="https://arxiv.org/abs/2511.10863">Armadillo</a> are private aggregation systems that let a central server collect aggregate statistics from many users without violating their privacy. <a href="https://eprint.iacr.org/2022/1299">Addax</a> and <a href="https://eprint.iacr.org/2022/1174">Ibex</a> are systems that bring privacy to online advertising: Addax is a private and accountable ad exchange, and Ibex supports ad conversion tracking and bidding while keeping users&rsquo; data private.</p>
+        </li>
+        <li>
+          <p class="research-head"><strong>Theoretical foundations:</strong> developing the foundations behind modern privacy techniques.</p>
+          <p class="research-detail">Topics include secure computation and threshold cryptography [ABG+24, <a href="https://eprint.iacr.org/2023/427">BHK+24</a>, MT26], private information retrieval [<a href="https://eprint.iacr.org/2024/870">GIK+24</a>, <a href="https://eprint.iacr.org/2024/930">IKLM24</a>], and distributed point functions [ABC+24].</p>
+        </li>
       </ul>
-      <p style="margin-top: 12px;"><a href="https://yiping106283.github.io/cryptography-atlas/">Cryptography Atlas</a> <span class="atlas-status"><button type="button" id="atlas-status-button" aria-expanded="false" aria-controls="atlas-status-note">(work in progress)</button><span class="atlas-status-note" id="atlas-status-note" role="note" hidden>If you'd like to collaborate or help verify and refine the atlas, please <a href="mailto:yipingma@berkeley.edu">email me</a>.</span></span>: an interactive guide to cryptographic literature and open problems.</p>
     </div>
 
 
@@ -288,7 +260,7 @@
       </div>
     </div>
 
-    <p><span class="talk-title">"How to Research with Your AI Agent Buddies"</span>
+    <p><span class="talk-title">"Doing Research with AI Agents"</span>
     <br>&nbsp;&nbsp;&nbsp;&nbsp;NTT Research, Sunnyvale, CA, July 2026
     </p>
     <br>
